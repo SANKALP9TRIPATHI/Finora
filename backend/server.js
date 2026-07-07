@@ -12,7 +12,13 @@ const watchlistRoutes = require("./routes/watchlistRoutes");
 dotenv.config();
 connectDB();
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173", // Local Vite development
+    process.env.FRONTEND_URL // Vercel production URL (add this to Render env vars)
+  ],
+  credentials: true
+}));
 app.use(express.json());
 app.get("/",(req,res) => {
     res.json({
